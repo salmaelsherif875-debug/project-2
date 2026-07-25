@@ -1,0 +1,102 @@
+:root {
+    --primary: #22c55e;
+    --dark: #166534;
+    --light: #f0fdf4;
+    --gray: #64748b;
+}
+
+body {
+    background: #f8fafc;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+
+header h1 { color: var(--dark); margin-bottom: 5px; }
+
+.main-card {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+#display-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+video, #image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder {
+    padding-top: 100px;
+    color: var(--gray);
+}
+
+.placeholder .icon { font-size: 50px; margin-bottom: 10px; }
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 16px;
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.primary { background: var(--dark); color: white; }
+.success { background: var(--primary); color: white; }
+.secondary { background: #e2e8f0; color: var(--gray); }
+
+.hidden { display: none; }
+
+/* تأثير المسح الضوئي */
+.scan-line {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    display: none;
+    animation: scan 2s infinite;
+}
+
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+.result-box {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-right: 8px solid var(--primary);
+    text-align: right;
+    animation: slideUp 0.5s ease;
+}
+
+.badge {
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+}

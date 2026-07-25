@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSnap Pro | مساعدك البيئي</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء المكتبات -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">♻️ EcoSnap</div>
+            <p>ذكاء اصطناعي لفرز النفايات</p>
+        </header>
+
+        <div class="main-card">
+            <!-- منطقة العرض -->
+            <div id="display-area">
+                <video id="webcam" autoplay playsinline muted class="hidden"></video>
+                <img id="image-preview" class="hidden" />
+                
+                <div id="placeholder" class="placeholder">
+                    <div class="icon">🔍</div>
+                    <p id="status-text">اضغط على "ابدأ" لتشغيل الكاميرا</p>
+                </div>
+                
+                <div class="scan-line" id="scan-line"></div>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="button-group">
+                <button id="start-btn" class="btn primary">🚀 ابدأ الأن</button>
+                <button id="scan-btn" class="btn success hidden">📸 افحص القطعة</button>
+                
+                <label for="file-upload" class="btn secondary">
+                    📁 ارفع صورة
+                    <input type="file" id="file-upload" accept="image/*" hidden>
+                </label>
+            </div>
+        </div>
+
+        <!-- كارت النتيجة -->
+        <div id="result-box" class="result-box hidden">
+            <div class="result-header">
+                <h3 id="item-name">جاري التعرف...</h3>
+                <span id="recycle-badge" class="badge">--</span>
+            </div>
+            <p id="item-info">التعليمات ستظهر هنا...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
